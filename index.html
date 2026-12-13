@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F²ACT-VQA · Wooseok Han et al. · WSDM 2027 Findings</title>
+<link rel="canonical" href="https://hws2002.github.io/f2act-vqa-official/">
+<meta property="og:url" content="https://hws2002.github.io/f2act-vqa-official/">
+<meta name="description" content="How can a visual question answering model find the right evidence? Explore six examples, the retrieval method, benchmark results and the full F²ACT-VQA paper.">
+<meta name="citation_title" content="F²ACT-VQA: Fusion-Driven Fact Retrieval with Generative Reranking for Knowledge-Intensive Visual Question Answering">
+<meta name="citation_author" content="Han, Wooseok">
+<meta name="citation_author" content="Seo, Wonduk">
+<meta name="citation_author" content="Lee, Jung-Mok">
+<meta name="citation_author" content="Lee, Juhyeon">
+<meta name="citation_author" content="Koh, Junseo">
+<meta name="citation_author" content="Bu, Yi">
+<meta name="citation_publication_date" content="2027">
+<meta name="citation_conference_title" content="Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining">
+<meta name="citation_doi" content="10.1145/3862322.3863689">
+<meta name="citation_pdf_url" content="https://hws2002.github.io/f2act-vqa-official/F2ACT-VQA-WSDM2027.pdf">
+<meta property="og:title" content="F²ACT-VQA · WSDM 2027 Findings">
+<meta property="og:description" content="Fusion-Driven Fact Retrieval with Generative Reranking for Knowledge-Intensive Visual Question Answering">
+<meta property="og:image" content="https://hws2002.github.io/f2act-vqa-official/sample-018.jpg">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
+</head>
+<body id="top">
+<header><nav class="wrap"><a href="#top" class="logo"><img src="mark.svg" width="33" height="33" alt="">F²ACT-VQA</a><div><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#cite">Citation</a></div></nav></header>
+<main>
+<section class="mast"><div class="wrap hero">
+<div><div class="kicker">WSDM 2027 <b>·</b> Findings</div>
+<h1>F<sup>2</sup>ACT-VQA</h1>
+<p class="sub">Fusion-Driven Fact Retrieval with Generative Reranking for Knowledge-Intensive Visual Question Answering</p>
+<div class="authors"><span>Wooseok Han<sup>1†</sup></span> <span>Wonduk Seo<sup>2†</sup></span> <span>Lee Jung-Mok<sup>3†</sup></span> <span>Juhyeon Lee<sup>4</sup></span> <span>Junseo Koh<sup>4</sup></span> <span>Yi Bu<sup>4*</sup></span></div>
+<div class="schools"><span>¹ Tsinghua University</span> <span>² University College London</span><br><span>³ KAIST</span> <span>⁴ Peking University</span></div>
+<div class="notes">† Equal contribution &nbsp; &nbsp; * Corresponding author</div>
+<div class="actions"><a class="btn primary" href="F2ACT-VQA-WSDM2027.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2zM13 2v6h6M8 12h8M8 16h6"/></svg>Read paper</a>
+<a class="btn" href="https://github.com/hws2002/f2act-vqa-official"><svg viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Code</a>
+<a class="btn" href="#cite"><svg viewBox="0 0 24 24"><path d="M10 5H6Q3 5 3 10v5h7V9H3M21 5h-4q-3 0-3 5v5h7V9h-7"/></svg>BibTeX</a></div>
+</div>
+<aside aria-label="Examples from the paper">
+<div class="card">
+<div class="preview" aria-live="polite"><img id="scene" alt="Yellow taxis in front of the New York Marriott Marquis" src="sample-018.jpg"><div><small>Visual question</small><h2 id="q">How tall is this building?</h2></div></div>
+<div class="response" aria-live="polite"><small>F²ACT-VQA answer</small><strong id="ans">574 feet</strong><div id="fact">New York Marriott Marquis · Height</div></div>
+<div id="picks" role="group" aria-label="Choose another paper example"></div>
+</div>
+<div class="legend">Examples from the paper <span id="count">1 / 6</span></div>
+</aside>
+</div></section>
+<div class="wrap">
+<section class="chapter" id="abstract"><h2>Abstract</h2><div class="prose"><p>Knowledge-intensive visual question answering requires identifying the subject in an image and retrieving question-relevant external knowledge. Existing approaches often make a hard entity decision before evidence retrieval or retrieve coarse document-level evidence, making them vulnerable to irreversible entity errors and irrelevant context. In this paper, we propose F²ACT-VQA, a novel fusion-driven fact-centric multimodal framework that retrieves atomic knowledge-base FACTs represented as Subject–Predicate–Object (SPO) triples. Given an image and a question, F²ACT-VQA generates a query FACT and fuses its embedding with the image embedding through a weighted sum. It uses this representation to search the entire FACT store, keeping multiple candidate entities in play during retrieval. A multimodal reranker then ranks the retrieved FACTs, and a category-aware inspector selects a compact, diverse set of evidence for answer generation. Experiments on InfoSeek and Encyclopedic VQA demonstrate the effectiveness of F²ACT-VQA in both fact retrieval and downstream question answering.</p></div></section>
+<section class="chapter" id="method"><h2>Method</h2><div class="prose"><h3>Search for facts across possible subjects</h3>
+<p>The model turns the question into a candidate fact with a subject, a relation and an object. It combines this text representation with the image and searches the full knowledge base. Multiple possible subjects stay in consideration, so an early guess can be corrected.</p>
+<h3>Choose evidence for the answer</h3><p>A multimodal reranker evaluates each retrieved fact against the image and question. An inspector selects a small, diverse set of facts that the answer generator can use. In the train example, the distinction between fuel and propulsion determines which fact answers the question.</p>
+<a href="method.png" target="_blank" rel="noopener" class="diagram"><img src="method.png" loading="lazy" alt="Paper architecture showing fact generation, dense retrieval, multimodal reranking and evidence-grounded generation">View the full architecture diagram</a>
+</div></section>
+<section class="chapter" id="results"><h2>Results</h2><div class="prose"><h3>Answer accuracy</h3>
+<p>With GPT-5-mini as the answer generator, F²ACT-VQA scored 63.33% on the official InfoSeek split, 23.83 percentage points above OMGM.</p>
+<label>Answer generator <select id="model"><option>GPT-5-mini</option><option>Qwen3-VL-8B</option><option>LLaVA-MORE-8B</option></select></label>
+<div id="plot" aria-live="polite"></div>
+<p class="fine">Each bar shows accuracy on a 0–100% scale. F²ACT-VQA uses the Qwen reranker. See <a href="F2ACT-VQA-WSDM2027.pdf#page=6">Tables 2 and 3 in the paper</a> for all baselines and evaluation settings.</p></div></section>
+<section class="chapter" id="cite"><h2>Citation</h2><div class="prose"><h3>WSDM 2027 Findings</h3>
+<p>Twentieth ACM International Conference on Web Search and Data Mining<br>Hong Kong, China &nbsp;·&nbsp; February 15–19, 2027</p>
+<p class="fine">DOI &nbsp;10.1145/3862322.3863689</p>
+<div class="bib"><pre id="bib">@inproceedings{han2027f2act,
+  author = {Han, Wooseok and Seo, Wonduk and Lee, Jung-Mok and
+            Lee, Juhyeon and Koh, Junseo and Bu, Yi},
+  title = {{F$^{2}$ACT-VQA}: Fusion-Driven Fact Retrieval with
+           Generative Reranking for Knowledge-Intensive
+           Visual Question Answering},
+  booktitle = {Proceedings of the Twentieth ACM International
+               Conference on Web Search and Data Mining},
+  series = {WSDM &#x27;27},
+  year = {2027},
+  publisher = {ACM},
+  doi = {10.1145/3862322.3863689}
+}</pre></div>
+<div class="actions"><button id="copy" class="btn primary">Copy BibTeX</button><a class="btn" href="citation.bib" download>Download .bib</a></div><span role="status" id="status"></span></div></section>
+</div></main>
+<footer class="wrap"><span>F²ACT-VQA · Han et al. · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><a href="#top">Back to top</a></footer>
+<script src="page.js"></script>
+</body></html>
